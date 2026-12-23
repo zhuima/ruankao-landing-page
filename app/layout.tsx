@@ -9,7 +9,6 @@
  * Copyright (c) 2023 by ${git_name_email}, All Rights Reserved.
  */
 import "./globals.css";
-import { Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
@@ -18,36 +17,14 @@ import Footer from "@/components/footer";
 import Feedback from "@/components/feedback";
 import ScrollToTop from "@/components/ScrollToTopButton";
 import StickyBanner from "@/components/stickybanner";
-const inter = Inter({ subsets: ["latin"] });
+import { site, siteName } from "@/lib/site";
 
 export const metadata = {
-  title: "软考通关宝典",
-  description:
-    "软考通关宝典提供掘金高效率工具计划、倒计时页面、信息系统项目管理师、系统集成项目管理工程师、系统规划与管理师、网络工程师、信息安全工程师等考试的在线培训、考试资讯、免费知识库等考试服务，是一个拥有独立创新的专业学习网站。",
-  keywords: [
-    "软考",
-    "软考通关",
-    "软考报名入口官网",
-    "软考成绩查询",
-    "软考官网",
-    "软考报名",
-    "网络工程师",
-    "计算机软考",
-    "软考通关宝典",
-    "软考报名资料",
-  ],
-  alternates: {
-    canonical: "https://ruankao.eu.org/",
-    types: {
-      "application/rss+xml": [{ url: "feed.xml", title: "RSS 订阅" }],
-    },
-  },
-  openGraph: {
-    title: "软考通关宝典",
-    description:
-      "软考通关宝典提供掘金高效率工具计划、倒计时页面、信息系统项目管理师、系统集成项目管理工程师、系统规划与管理师、网络工程师、信息安全工程师等考试的在线培训、考试资讯、免费知识库等考试服务，是一个拥有独立创新的专业学习网站。",
-    images: "/ruankao-website.png",
-  },
+  metadataBase: new URL(site),
+  title: siteName,
+  themeColor: "#4f46e5",
+  colorScheme: "light",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({
@@ -59,24 +36,6 @@ export default function RootLayout({
     <html lang="zh-CN">
       <head>
         <Script
-          id="schema-organization"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org/",
-              "@type": "WebSite",
-              name: "软考通关宝典",
-              url: "https://ruankao.eu.org/",
-              potentialAction: {
-                "@type": "SearchAction",
-                target: "https://ruankao.eu.org/?query={search_term_string}",
-                "query-input": "required name=search_term_string",
-              },
-            }),
-          }}
-        />
-        <Script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6679652085033280`}
           strategy="lazyOnload"
@@ -84,11 +43,12 @@ export default function RootLayout({
         ></Script>
       </head>
 
-      <body className={inter.className}>
+      <body className="font-sans">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-indigo-700 focus:px-4 focus:py-2 focus:text-white">跳到正文</a>
         <StickyBanner />
         <NextTopLoader />
         <Header />
-        {children}
+        <div id="main-content" tabIndex={-1}>{children}</div>
         <Analytics />
         <Feedback />
         <Footer />

@@ -1,65 +1,86 @@
-/*
- * @Author: zhuima zhuima314@gmail.com
- * @Date: 2023-06-09 10:20:34
- * @LastEditors: zhuima zhuima314@gmail.com
- * @LastEditTime: 2023-11-07 17:25:00
- * @FilePath: /ruankao-website/components/countdown.tsx
- * @Description:
- *
- * Copyright (c) 2023 by ${git_name_email}, All Rights Reserved.
- */
 "use client";
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Counter } from "./counter";
-import "./countdown.css";
 
-const CountDown = () => {
-  const [days, setDays] = useState<number>(0);
-  const [hours, setHours] = useState<number>(0);
-  const [minutes, setMinutes] = useState<number>(0);
-  const [seconds, setSeconds] = useState<number>(0);
+const storageKey = "ruankao.personalExamTime";
+const instant = (value: string) => Date.parse(value + ":00+08:00");
 
-  // const timeToDays = 80 * 60 * 60 * 24 * 1000;
-  // let countDownDate = new Date().getTime() + timeToDays;
-
-  let countDownDate = new Date("2024/11/09").getTime();
+export default function CountDown() {
+  const [input, setInput] = useState("");
+  const [target, setTarget] = useState("");
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
-    let updateTime = setInterval(() => {
-      let now = new Date().getTime();
-
-      let difference = countDownDate - now;
-
-      let newDays = Math.floor(difference / (1000 * 60 * 60 * 24));
-      let newHours = Math.floor(
-        (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-      );
-      let newMinutes = Math.floor(
-        (difference % (1000 * 60 * 60)) / (1000 * 60)
-      );
-      let newSeconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-      setDays(newDays);
-      setHours(newHours);
-      setMinutes(newMinutes);
-      setSeconds(newSeconds);
-
-      if (difference <= 0) {
-        clearInterval(updateTime);
-        setDays(0);
-        setHours(0);
-        setMinutes(0);
-        setSeconds(0);
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(saved) && instant(saved) > Date.now()) {
+        setTarget(saved);
+        setInput(saved);
       }
-    });
-
-    return () => {
-      clearInterval(updateTime);
-    };
+    } catch { /* The timer also works without browser storage. */ }
   }, []);
-  return (
-    <Counter days={days} hours={hours} minutes={minutes} seconds={seconds} />
-  );
-};
 
-export default CountDown;
+  useEffect(() => {
+    if (!target) return;
+    const end = instant(target);
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setRemaining(left);
+      if (!left) window.clearInterval(id);
+    };
+    const id = window.setInterval(tick, 1000);
+    tick();
+    return () => window.clearInterval(id);
+  }, [target]);
+
+  function update(value: string) {
+    setTarget(value);
+    setInput(value);
+    setRemaining(null);
+    setMessage("");
+    try {
+      if (value) localStorage.setItem(storageKey, value);
+      else localStorage.removeItem(storageKey);
+    } catch {
+      setMessage("当前浏览器无法保存设置，本次计时仍可使用。");
+    }
+  }
+
+  function start(event: FormEvent) {
+    event.preventDefault();
+    if (!(instant(input) > Date.now())) {
+      setMessage("请选择未来的开考时间。");
+      return;
+    }
+    if (input === target) setMessage("");
+    else update(input);
+  }
+
+  return (
+    <div className="mt-8 w-full max-w-3xl">
+      <form className="flex flex-col items-center gap-3" onSubmit={start}>
+        <label htmlFor="exam-time" className="text-sm text-slate-200">我的开考时间（北京时间 UTC+8）</label>
+        <div className="flex flex-wrap justify-center gap-3">
+          <input id="exam-time" type="datetime-local" value={input} required max="2099-12-31T23:59"
+            className="min-w-0 max-w-full rounded-lg bg-white px-3 py-2 text-slate-950"
+            onChange={(event) => setInput(event.target.value)} />
+          <button type="submit" className="rounded-lg bg-rose-700 px-5 py-2 font-semibold hover:bg-rose-800">
+            {target ? "更新时间" : "开始倒计时"}
+          </button>
+          {target && <button type="button" className="rounded-lg border border-slate-500 px-4 py-2" onClick={() => update("")}>清除</button>}
+        </div>
+        <p className="text-sm text-slate-300">时间仅保存在当前浏览器中。</p>
+        <p role="status" className="text-rose-200">{message}</p>
+      </form>
+      {target && remaining !== null && (
+        <>
+          <p>距个人目标时间 {target.replace("T", " ")}（北京时间）</p>
+          {remaining === 0 ? <p role="status" className="mt-4 text-rose-200">已到设定时间。</p> :
+            <Counter days={Math.floor(remaining / 86400)} hours={Math.floor(remaining / 3600) % 24}
+              minutes={Math.floor(remaining / 60) % 60} seconds={remaining % 60} />}
+        </>
+      )}
+    </div>
+  );
+}

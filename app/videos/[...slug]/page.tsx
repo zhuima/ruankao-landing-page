@@ -13,14 +13,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allVideos } from "contentlayer/generated";
 import DocFooter from "@/components/doc-footer";
-import { Callout } from "@/components/callout";
-import videosData from "@/config/videos";
 import { Icons } from "@/components/icons";
 import { Mdx } from "@/components/mdx-components";
 import { DocsPageHeader } from "@/components/page-header";
 import { Metadata } from "next";
-import ZoomImage from "@/components/zoomimage";
-import { absoluteUrl, cn } from "@/lib/utils";
+import { pageMetadata, PageSchema } from "@/lib/seo";
+import { official } from "@/lib/site";
 
 interface VideoPageProps {
   params: {
@@ -31,10 +29,6 @@ interface VideoPageProps {
 async function getVideoFromParams(params: any) {
   const slug = params?.slug?.join("/");
   const video = allVideos.find((video) => video.slugAsParams === slug);
-
-  if (!video) {
-    null;
-  }
 
   return video;
 }
@@ -48,37 +42,8 @@ export async function generateMetadata({
     return {};
   }
 
-  const url = process.env.NEXT_PUBLIC_APP_URL;
-
-  const ogUrl = new URL(`${url}/api/og`);
-  ogUrl.searchParams.set("heading", video.title);
-  ogUrl.searchParams.set("type", "Guide");
-  ogUrl.searchParams.set("mode", "dark");
-
-  return {
-    title: `${video.title} | 软考资源 | 软考真题 | 软考知识库 | 软考视频 | 软考通关宝典`,
-    description: `${video.title}、${video.description}`,
-    openGraph: {
-      title: video.title,
-      description: video.description,
-      type: "article",
-      url: absoluteUrl(video.slug),
-      images: [
-        {
-          url: ogUrl.toString(),
-          width: 1200,
-          height: 630,
-          alt: video.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: video.title,
-      description: video.description,
-      images: [ogUrl.toString()],
-    },
-  };
+  return pageMetadata(video.slug, video.title + " · 视频教程",
+    video.title + "课程资料，讲师 " + video.author + "，版本 " + video.time + "。" + video.description, true);
 }
 
 export async function generateStaticParams(): Promise<
@@ -96,11 +61,19 @@ export default async function Page({ params }: VideoPageProps) {
     notFound();
   }
 
-  console.log("videoData", video);
   return (
-    <div className="flex min-h-screen flex-col">
+    <main className="flex min-h-screen flex-col">
+      <PageSchema
+        path={video.slug}
+        title={video.title}
+        description={video.description || video.title}
+        parent={{ slug: "/videos", title: "视频教程" }}
+        date={video.date}
+        resourceUrl={video.href}
+      />
       <div className="container py-8">
-        <DocsPageHeader heading={`${video.title}资源详情`} text=" " />
+        <DocsPageHeader heading={video.title + " · 视频教程"} text={"课程资料标注时间 " + video.time} />
+        <p className="text-sm text-slate-600">历史课程供复习参考，请对照<a href={official.site} className="text-indigo-700 underline">现行考试大纲</a>核对内容。</p>
       </div>
 
       <div className="container">
@@ -296,6 +269,6 @@ export default async function Page({ params }: VideoPageProps) {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

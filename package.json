@@ -2,11 +2,13 @@
   "name": "ruankao-website",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": "26.x" },
   "scripts": {
     "dev": "next dev",
-    "build": "contentlayer build && next build",
+    "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@giscus/react": "^2.4.0",

@@ -23,7 +23,7 @@ const StickyBanner = () => {
   return (
     <>
       {isOpen && (
-        <div className="relative isolate flex items-center gap-x-6 overflow-hidden bg-gray-50 py-2.5 px-6 sm:px-3.5 sm:before:flex-1">
+        <div className="relative isolate flex items-center gap-x-2 overflow-hidden bg-gray-50 py-2.5 px-3.5 before:flex-1">
           <svg
             viewBox="0 0 577 310"
             aria-hidden="true"
@@ -57,8 +57,8 @@ const StickyBanner = () => {
             <use href="#1d77c128-3ec1-4660-a7f6-26c7006705ad" />
           </svg>
           <div className="flex flex-wrap items-center gap-y-2 gap-x-4">
-            <p className="text-sm leading-6 text-gray-900">
-              <strong className="font-semibold">2025年度上半年</strong>
+            <p className="text-center text-xs min-[410px]:text-sm leading-5 text-gray-900">
+              <strong className="font-semibold">2027年度上半年</strong>
               <svg
                 viewBox="0 0 2 2"
                 className="mx-2 inline h-0.5 w-0.5 fill-current"
@@ -66,7 +66,7 @@ const StickyBanner = () => {
               >
                 <circle cx={1} cy={1} r={1} />
               </svg>
-              让我们扬帆起航，一战上岸！
+              <span className="whitespace-nowrap">让我们扬帆起航，一战上岸！</span>
             </p>
 
             {/* <Link
@@ -83,7 +83,7 @@ const StickyBanner = () => {
               className="-m-3 p-3 focus-visible:outline-offset-[-4px]"
               onClick={handleClose}
             >
-              <span className="sr-only">事事顺遂</span>
+              <span className="sr-only">关闭备考提醒</span>
               <XMarkIcon className="h-5 w-5 text-gray-900" aria-hidden="true" />
             </button>
           </div>

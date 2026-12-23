@@ -17,15 +17,13 @@ import { allVideos } from 'contentlayer/generated'
 export async function GET() {
   const feed = new RSS({
     title: '软考通关宝典',
-    description:
-      '软考通关宝典提供掘金高效率工具计划、倒计时页面、信息系统项目管理师、系统集成项目管理工程师、系统规划与管理师、网络工程师、信息安全工程师等考试的在线培训、考试资讯、免费知识库等考试服务，是一个拥有独立创新的专业学习网站。',
+    description: '软考知识库、历年备考指南和视频课程的更新。',
     site_url: 'https://ruankao.eu.org/', // 你的网站域名
     feed_url: 'https://ruankao.eu.org/feed.xml', // 尽可能用绝对 URL
     language: 'zh-CN', // 网站语言代码
-    image_url: 'https://ruankao.eu.org/opengraph-image.png', // 放一个叫 opengraph-image.png 的1200x630尺寸的图片到你的 app 目录下即可
+    image_url: 'https://ruankao.eu.org/ruankao-website.png', // 放一个叫 ruankao-website.png 的1200x630尺寸的图片到你的 app 目录下即可
     generator: 'RuanKao', // 想写什么就写什么，也可以不提供
-    pubDate: new Date(),
-    copyright: `&copy; {new Date().getFullYear().toString()} by zhuima`,
+    copyright: '追马 · 软考通关宝典',
   })
 
   allVideos.forEach((video) => {
@@ -36,11 +34,11 @@ export async function GET() {
         : `视频教程资源介绍文档 | ${video.title}`,
       guid: `https://ruankao.eu.org${video.slug}`,
       url: `https://ruankao.eu.org${video.slug}`,
-      date: new Date(),
+      date: video.date,
     })
   })
 
-  allGuides.forEach((guide) => {
+  allGuides.filter(guide => guide.published).forEach((guide) => {
     feed.item({
       title: guide.title,
       description: guide.description
@@ -52,7 +50,7 @@ export async function GET() {
     })
   })
 
-  allDocs.forEach((doc) => {
+  allDocs.filter(doc => doc.published).forEach((doc) => {
     feed.item({
       title: doc.title,
       description: doc.description
@@ -60,13 +58,13 @@ export async function GET() {
         : `知识库文档 | ${doc.title}`,
       guid: `https://ruankao.eu.org${doc.slug}`,
       url: `https://ruankao.eu.org${doc.slug}`,
-      date: doc.time ? doc.time : new Date(),
+      date: doc.time ? doc.time.slice(0, 10) : '',
     })
   })
 
   return new Response(feed.xml({ indent: true }), {
     headers: {
-      'Content-Type': 'application/atom+xml; charset=utf-8',
+      'Content-Type': 'application/rss+xml; charset=utf-8',
     },
   })
 }

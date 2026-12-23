@@ -5,10 +5,10 @@ import Link from "next/link";
 
 const Feedback = () => {
   return (
-    <div className="fixed right-5 top-1/2 z-10 backdrop-blur-lg backdrop-filter rounded-full bg-opacity-80 py-5 text-xs shadow-2xl sm:text-sm">
+    <div className="relative mx-auto flex w-fit items-center gap-8 rounded-full border border-slate-100 bg-white px-6 py-3 text-sm shadow-sm min-[1620px]:fixed min-[1620px]:right-5 min-[1620px]:top-1/2 min-[1620px]:z-10 min-[1620px]:block min-[1620px]:px-0 min-[1620px]:py-5">
       <div
         id="fix-action-wechat"
-        className="group relative mb-3 flex flex-col items-center"
+        className="group flex flex-col items-center min-[1620px]:relative min-[1620px]:mb-3"
       >
         <svg
           className="mr-1 h-6 w-6"
@@ -32,10 +32,8 @@ const Feedback = () => {
             p-id="2761"
           ></path>
         </svg>
-        <div style={{ marginTop: "1px" }} className="py-3">
-          添加微信
-        </div>
-        <div className="absolute w-[240px] bottom-[-8rem] right-20  m-5 hidden rounded-md bg-white p-4 text-center text-gray-700 shadow-md  group-hover:block">
+        <button type="button" className="py-3" aria-describedby="wechat-info">添加微信</button>
+        <div id="wechat-info" className="absolute bottom-full left-1/2 hidden w-[240px] -translate-x-1/2 rounded-md bg-white p-4 text-center text-gray-700 shadow-md group-hover:block group-focus-within:block min-[1620px]:bottom-[-8rem] min-[1620px]:left-auto min-[1620px]:right-20 min-[1620px]:translate-x-0">
           <div className="text-base group-hover:block">微信咨询</div>
           <div>现在咨询，领取免费体验名额</div>
 
@@ -44,7 +42,7 @@ const Feedback = () => {
             alt="二维码"
             width={480}
             height={480}
-            priority={true}
+            loading="lazy"
             className="mx-auto my-3 h-40 w-40 group-hover:block"
           />
           <div>手机扫码加我微信</div>
@@ -78,7 +76,7 @@ const Feedback = () => {
         <Link
           href="https://tally.so/r/woGNdx"
           className="flex items-center px-3 py-3 font-bold text-gray-700"
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
         >
           <div style={{ marginTop: "1px" }}>在线反馈</div>
         </Link>

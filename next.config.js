@@ -12,6 +12,20 @@
 const { withContentlayer } = require("next-contentlayer");
 
 const nextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{
+      source: "/:path*",
+      headers: [
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests" },
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+      ],
+    }];
+  },
   images: {
     domains: [
       "tailus.io",
@@ -21,6 +35,9 @@ const nextConfig = {
       "d1w019qw3bn26k.cloudfront.net",
       "image.techrk1688.eu.org",
     ],
+  },
+  async redirects() {
+    return [{ source: "/mysite.xml", destination: "/sitemap.xml", permanent: true }];
   },
   async rewrites() {
     return [

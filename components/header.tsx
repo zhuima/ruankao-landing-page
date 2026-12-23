@@ -32,7 +32,7 @@ const Header = () => {
             <Link
               className="flex items-center relative z-10"
               href="/"
-              aria-label="logo"
+              aria-label="软考通关宝典首页"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -54,24 +54,20 @@ const Header = () => {
 
           {/* Desktop navigation */}
           <div className="navmenu hidden w-full flex-wrap justify-end items-center mb-16 space-y-8 p-6 border border-gray-100 rounded-3xl shadow-2xl shadow-gray-300/20 bg-white dark:bg-gray-800 lg:space-y-0 lg:p-0 lg:m-0 lg:flex md:flex-nowrap lg:bg-transparent  lg:shadow-none dark:shadow-none dark:border-gray-700 lg:border-0">
-            <div className="lg:pr-4">
-              <ul className="space-y-6 tracking-wide font-medium  lg:text-sm lg:flex lg:space-y-0 [&:not(:hover)>li]:opacity-100 [&>li]:transition-opacity">
-                <li className="[&:not(:hover)]:opacity-50 block md:px-4 ">
-                <Link
-                href="https://xiaobaot.best"
-                target="_blank"
-                className="hover:text-[#2752f4]"
-                aria-label="xiaobaot.best"
-              >
-                <span className="relative inline-block">
-                  <span className="w-6 h-6 text-gray-700 fill-current">
-                    小报童专栏甄选
-                  </span>
-                  <span className="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
-                    推荐
-                  </span>
-                </span>
-              </Link>
+            <div className="lg:pr-2 xl:pr-4">
+              <ul className="space-y-6 tracking-wide font-medium  lg:text-sm lg:flex lg:space-y-0 whitespace-nowrap [&:not(:hover)>li]:opacity-100 [&>li]:transition-opacity">
+                <li className="block lg:px-2 xl:px-4">
+                  <div data-nosnippet="">
+                    <a
+                      href="https://www.gamsgo.com/share/5zGER"
+                      target="_blank"
+                      rel="sponsored nofollow noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap text-orange-800 hover:underline"
+                    >
+                      <span>GamsGo · 数字订阅优惠</span>
+                      <span className="rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-xs text-orange-800">推广</span>
+                    </a>
+                  </div>
                 </li>
                 <li className="[&:not(:hover)]:opacity-50 block md:px-4 ">
                   <Link href="/countdown">软考倒计时</Link>
@@ -90,19 +86,19 @@ const Header = () => {
 
             <div className="w-full space-y-2 border-primary/10 dark:border-gray-700 flex flex-col -ml-1 sm:flex-row lg:space-y-0 md:w-max lg:border-l">
               <Link
-                href="#"
-                className="relative flex h-9 ml-auto items-center justify-center sm:px-6 before:absolute before:inset-0 before:rounded-full focus:before:bg-sky-600/10 dark:focus:before:bg-sky-400/10 before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95"
+                href="/#faq"
+                className="relative flex h-9 ml-auto items-center justify-center sm:px-3 xl:px-6 before:absolute before:inset-0 before:rounded-full focus:before:bg-sky-600/10 dark:focus:before:bg-sky-400/10 before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95"
               >
                 <span className="relative text-sm font-semibold text-primary dark:text-primaryLight">
-                  注册
+                  报考问答
                 </span>
               </Link>
               <Link
-                href="#"
-                className="flex mx-auto text-white bg-indigo-500 border-0 py-2 px-8 focus:outline-none hover:bg-indigo-600 rounded text-lg"
+                href="/#contact"
+                className="flex mx-auto text-white bg-indigo-500 border-0 py-2 px-5 xl:px-8 focus:outline-none hover:bg-indigo-600 rounded text-lg"
               >
                 <span className="relative text-sm font-semibold text-white dark:text-gray-900 ">
-                  登陆
+                  联系
                 </span>
               </Link>
             </div>

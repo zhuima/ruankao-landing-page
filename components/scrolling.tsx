@@ -6,15 +6,15 @@ const Scrolling = () => {
   useAos();
   return (
     <section className="text-gray-600 body-font overflow-hidden">
-      <div className="container px-5 py-24 mx-auto">
+      <div className="xl:container px-6 md:px-12 lg:px-6 py-24 mx-auto">
         <div className="flex flex-col text-center w-full mb-20">
-          <h1
+          <h2
             data-aos="fade-down"
             data-aos-duration="1000"
             className="sm:text-4xl text-3xl font-medium title-font mb-2 text-gray-900"
           >
             资源概览
-          </h1>
+          </h2>
           <p
             data-aos="fade-down"
             data-aos-duration="2000"

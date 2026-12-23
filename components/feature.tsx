@@ -6,15 +6,15 @@ const Feature = () => {
   useAos();
   return (
     <section className="text-gray-600 body-font">
-      <div className="container px-5 py-24 mx-auto">
+      <div className="xl:container px-6 md:px-12 lg:px-6 py-24 mx-auto">
         <div className="text-center mb-20">
-          <h1
+          <h2
             data-aos="fade-down"
             data-aos-duration="1000"
             className="sm:text-3xl text-2xl font-medium title-font text-gray-900 mb-4"
           >
             我们的优势
-          </h1>
+          </h2>
           <p
             data-aos="fade-down"
             data-aos-duration="1000"
@@ -46,15 +46,15 @@ const Feature = () => {
               </svg>
             </div>
             <div className="flex-grow">
-              <h2 className="text-gray-900 text-lg title-font font-medium mb-3">
+              <h3 className="text-gray-900 text-lg title-font font-medium mb-3">
                 课后作业
-              </h2>
+              </h3>
               <p className="leading-relaxed text-base">
                 阶段性的课后作业考试，针对学习掌握情况进行一针见血的点评.
               </p>
               <Link
                 className="mt-3 text-indigo-500 inline-flex items-center"
-                href="#"
+                href="/guides/daily-clock-in"
               >
                 详情
                 <svg
@@ -92,15 +92,15 @@ const Feature = () => {
               </svg>
             </div>
             <div className="flex-grow">
-              <h2 className="text-gray-900 text-lg title-font font-medium mb-3">
+              <h3 className="text-gray-900 text-lg title-font font-medium mb-3">
                 课后答疑
-              </h2>
+              </h3>
               <p className="leading-relaxed text-base">
                 针对性的课后答疑，确保用专业的知识、通俗的话语为你学习路上扫清障碍.
               </p>
               <Link
                 className="mt-3 text-indigo-500 inline-flex items-center"
-                href="#"
+                href="#contact"
               >
                 详情
                 <svg
@@ -138,15 +138,15 @@ const Feature = () => {
               </svg>
             </div>
             <div className="flex-grow">
-              <h2 className="text-gray-900 text-lg title-font font-medium mb-3">
+              <h3 className="text-gray-900 text-lg title-font font-medium mb-3">
                 论文指导
-              </h2>
+              </h3>
               <p className="leading-relaxed text-base">
                 周期性论文写作和指导点评，确保考前实现知识点内的论文覆盖.
               </p>
               <Link
                 className="mt-3 text-indigo-500 inline-flex items-center"
-                href="#"
+                href="/guides/about-treatises"
               >
                 详情
                 <svg

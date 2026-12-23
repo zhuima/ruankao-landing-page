@@ -38,10 +38,10 @@ const Footer = () => {
   }
   return (
     <footer className="text-gray-600 body-font">
-      <div className="container px-5 py-8 mx-auto flex items-center sm:flex-row flex-col">
+      <div className="xl:container px-6 md:px-12 lg:px-6 py-8 mx-auto flex items-center sm:flex-row flex-col">
         <Link
           className="flex title-font font-medium items-center md:justify-start justify-center text-gray-900"
-          href="#"
+          href="/"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -60,7 +60,7 @@ const Footer = () => {
         <p className="text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l-2 sm:border-gray-200 sm:py-2 sm:mt-0 mt-4">
           © 2023 软考通关宝典 —
           <Link
-            href="https://www.ruankao.eu.org/"
+            href="https://github.com/zhuima"
             className="text-gray-600 ml-1"
             rel="noopener noreferrer"
             target="_blank"
@@ -93,7 +93,7 @@ const Footer = () => {
             </svg>
             {isHovering && <Heading />}
           </div>
-          <Link href="/feed.xml" rel="noreferrer" target="_blank">
+          <Link href="/feed.xml" aria-label="订阅 RSS" rel="noopener noreferrer" target="_blank">
             <MdRssFeed color="#ee802f" size="30px" />
           </Link>
           {/* <a className="text-gray-500">

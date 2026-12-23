@@ -1,22 +1,19 @@
-/*
- * @Author: zhuima zhuima314@gmail.com
- * @Date: 2023-07-06 13:46:06
- * @LastEditors: zhuima zhuima314@gmail.com
- * @LastEditTime: 2023-09-01 14:32:04
- * @FilePath: /ruankao-website/app/(docs)/guides/page.tsx
- * @Description:
- *
- * Copyright (c) 2023 by ${git_name_email}, All Rights Reserved.
- */
-
+import { allGuides } from "contentlayer/generated";
 import GuidesSearch from "@/components/guidesearch";
-export const metadata = {
-  title:
-    "软考备考资料 | 软考备考资源 | 软考刷题工具 | 软考刷题小程序 | 软考刷题APP | 软考真题 | 软考知识库 | 软考通关宝典",
-  description:
-    "软考备考资料, 软考备考资源, 软考备考工具，软考刷题工具，软考刷题小程序，软考通关必备工具，软考工具，软考知识库，软考通关宝典",
-};
+import { pageMetadata, PageSchema } from "@/lib/seo";
 
-export default function GuidesPage() {
-  return <GuidesSearch />;
+const path = "/guides";
+const title = "软考备考指南与刷题工具";
+const description = "查找软考备考计划、历年真题解析、案例分析和论文写作方法，可按标题与正文搜索。";
+
+export const metadata = pageMetadata(path, title, description);
+
+export default function Page() {
+  const entries = allGuides.filter((item) => item.published).sort((a, b) => b.date.localeCompare(a.date));
+  return (
+    <main className="min-h-screen">
+      <PageSchema path={path} title={title} description={description} entries={entries} />
+      <GuidesSearch />
+    </main>
+  );
 }

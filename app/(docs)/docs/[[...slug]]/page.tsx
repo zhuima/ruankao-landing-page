@@ -11,7 +11,8 @@ import Comments from "@/components/comment";
 import "../../../mdx.css";
 import { Metadata } from "next";
 
-import { absoluteUrl } from "@/lib/utils";
+import { pageMetadata, PageSchema } from "@/lib/seo";
+import { official } from "@/lib/site";
 
 interface DocPageProps {
   params: {
@@ -21,11 +22,7 @@ interface DocPageProps {
 
 async function getDocFromParams(params: any) {
   const slug = params.slug?.join("/") || "";
-  const doc = allDocs.find((doc) => doc.slugAsParams === slug);
-
-  if (!doc) {
-    null;
-  }
+  const doc = allDocs.find((doc) => doc.published && doc.slugAsParams === slug);
 
   return doc;
 }
@@ -39,43 +36,19 @@ export async function generateMetadata({
     return {};
   }
 
-  const url = process.env.NEXT_PUBLIC_APP_URL;
-
-  const ogUrl = new URL(`${url}/api/og`);
-  ogUrl.searchParams.set("heading", doc.description ?? doc.title);
-  ogUrl.searchParams.set("type", "Documentation");
-  ogUrl.searchParams.set("mode", "dark");
-
-  return {
-    title: `${doc.title} | 软考知识库 | 软考通关宝典`,
-    description: doc.description,
-    openGraph: {
-      title: doc.title,
-      description: doc.description,
-      type: "article",
-      url: absoluteUrl(doc.slug),
-      images: [
-        {
-          url: ogUrl.toString(),
-          width: 1200,
-          height: 630,
-          alt: doc.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: doc.title,
-      description: doc.description,
-      images: [ogUrl.toString()],
-    },
-  };
+  const isIndex = doc.slug === "/docs";
+  return pageMetadata(
+    doc.slug,
+    isIndex ? "软考知识库与资格分类" : doc.title + " · 软考知识库",
+    isIndex ? "按初级、中级、高级查找软考资格介绍、证书信息和备考资料，了解各科目的学习内容与考试背景。" : doc.title + "的历年考试介绍与复习建议。" + (doc.description || ""),
+    !isIndex
+  );
 }
 
 export async function generateStaticParams(): Promise<
   DocPageProps["params"][]
 > {
-  return allDocs.map((doc) => ({
+  return allDocs.filter((item) => item.published).map((doc) => ({
     slug: doc.slugAsParams.split("/"),
   }));
 }
@@ -95,13 +68,25 @@ export default async function DocPage({ params }: DocPageProps) {
   const toc = await getTableOfContents(doc.body.raw);
 
   return (
-    <main className="relative py-6 lg:gap-10 lg:py-10 xl:grid xl:grid-cols-[1fr_300px]">
+    <main className="relative min-w-0 break-words py-6 lg:gap-10 lg:py-10 xl:grid xl:grid-cols-[1fr_300px]">
+      <PageSchema
+        path={doc.slug}
+        title={doc.slug === "/docs" ? "软考知识库与资格分类" : doc.title}
+        description={doc.description || doc.title}
+        parent={doc.slug === "/docs" ? undefined : { slug: "/docs", title: "知识库" }}
+        date={doc.time}
+      />
       <div className="mx-auto w-full min-w-0">
         <DocsPageHeader
-          heading={doc.title}
+          heading={doc.slug === "/docs" ? "软考知识库与资格分类" : doc.title}
           text={doc.description}
           time={doc.time}
         />
+        <p className="mb-5 text-sm leading-6 text-slate-600">
+          本文保留发布时的资料。报考要求、时间和费用请核对
+          <a className="text-indigo-700 underline" href={official.site}>中国计算机技术职业资格网</a>
+          和本考区当期公告。
+        </p>
         <Mdx code={doc.body.code} />
         <hr className="my-4 md:my-6" />
         <DocFooter pageTitle={doc.title} />

@@ -36,7 +36,7 @@ export default function MobileMenu() {
   });
 
   return (
-    <div className="visible my-auto lg:invisible p-2 text-xl text-gray-800 rounded-sm hover:bg-gray-100 active:bg-turbo-gray-100 cursor-pointer">
+    <div className="visible my-auto lg:hidden p-2 text-xl text-gray-800 rounded-sm hover:bg-gray-100 active:bg-turbo-gray-100 cursor-pointer">
       {/* Hamburger button */}
       {/* <button
         ref={trigger}
@@ -58,10 +58,13 @@ export default function MobileMenu() {
       </button> */}
 
       <button
-        className="relative w-10 h-10 bg-white focus:outline-none"
+        ref={trigger}
+        aria-controls="mobile-nav"
+        aria-expanded={mobileNavOpen}
+        className="relative w-10 h-10 bg-white focus-visible:outline-indigo-600"
         onClick={() => setMobileNavOpen(!mobileNavOpen)}
       >
-        <span className="sr-only">Open main menu</span>
+        <span className="sr-only">{mobileNavOpen ? "关闭导航" : "打开导航"}</span>
         <div className="absolute block w-5 transform -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
           <span
             aria-hidden="true"
@@ -88,31 +91,29 @@ export default function MobileMenu() {
       <nav
         id="mobile-nav"
         ref={mobileNav}
+        aria-hidden={!mobileNavOpen}
         className="absolute top-full z-20 left-0 w-full px-4 sm:px-6 overflow-hidden transition-all duration-300 ease-in-out"
         style={
           mobileNavOpen
             ? { maxHeight: mobileNav.current?.scrollHeight, opacity: 1 }
-            : { maxHeight: 0, opacity: 0.8 }
+            : { maxHeight: 0, visibility: "hidden" }
         }
       >
         <ul className="bg-gray-800 px-4 py-2">
 
           <li>
-            <Link
-                href="https://xiaobaot.best"
+            <div data-nosnippet="">
+              <a
+                href="https://www.gamsgo.com/share/5zGER"
                 target="_blank"
-                className="font-medium w-full inline-flex items-center justify-center border border-transparent px-4 py-2 my-2 rounded-sm text-white bg-indigo-600 hover:bg-indig    o-700 transition duration-150 ease-in-out"
-                aria-label="xiaobaot.best"
+                rel="sponsored nofollow noopener noreferrer"
+                className="my-2 flex w-full flex-wrap items-center justify-center gap-2 rounded-sm bg-orange-700 px-3 py-2 text-base font-medium text-white hover:bg-orange-800"
+                onClick={() => setMobileNavOpen(false)}
               >
-                <span className="relative inline-block">
-                  <span className="w-6 h-6 fill-current">
-                    小报童专栏甄选
-                  </span>
-                  <span className="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
-                    推荐
-                  </span>
-                </span>
-              </Link>
+                <span>GamsGo · 数字订阅优惠</span>
+                <span className="rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-xs text-orange-800">推广</span>
+              </a>
+            </div>
           </li>
 
           <li>

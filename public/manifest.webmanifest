@@ -1,0 +1,16 @@
+{
+  "name": "软考通关宝典",
+  "short_name": "软考宝典",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#4f46e5",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "16x16 32x32"
+    }
+  ]
+}

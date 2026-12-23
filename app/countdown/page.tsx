@@ -1,38 +1,26 @@
-/*
- * @Author: zhuima zhuima314@gmail.com
- * @Date: 2023-06-09 10:11:31
- * @LastEditors: zhuima zhuima314@gmail.com
- * @LastEditTime: 2024-06-06 08:54:27
- * @FilePath: /ruankao-website/app/countdown/page.tsx
- * @Description:
- *
- * Copyright (c) 2023 by ${git_name_email}, All Rights Reserved.
- */
-import { Metadata } from "next";
 import CountDown from "@/components/countdown";
-import "@/components/countdown.css";
+import { official } from "@/lib/site";
+import { pageMetadata, PageSchema } from "@/lib/seo";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title:
-      "软考倒计时工具 | 软考倒计时 | 软考通关必备工具 | 软考工具 | 软考知识库 | 软考通关宝典",
-    description:
-      "软考时间，2024年下半年软考，软考倒计时工具，软考倒计时，软考通关必备工具，软考工具，软考知识库，软考通关宝典",
-    alternates: {
-      canonical: "https://ruankao.eu.org/countdown",
-    },
-  };
-}
+const path = "/countdown";
+const title = "2027 年上半年软考倒计时";
+const description = "按准考证上的日期和开考时间设置个人倒计时，使用北京时间计算剩余天数、小时、分钟和秒。";
 
-const page = () => {
+export const metadata = pageMetadata(path, title, description);
+
+export default function CountdownPage() {
   return (
-    <div className="flex w-full h-screen flex-col items-center bg-[#1e1f29]">
-      <h1 className="font-['Red Hat Text'] font-bold text-white text-4xl mt-10 sm:mt-10  md:mt-10 xl:mt-30 lg:mt-40  md:text-6xl xl:text-8xl tracking-[6.14px] text-center ">
-        软 考 倒 计 时
-      </h1>
+    <main className="flex min-h-[65vh] flex-col items-center bg-[#1e1f29] px-4 py-14 text-center text-white">
+      <PageSchema path={path} title={title} description={description} />
+      <h1 className="text-3xl font-bold md:text-5xl">{title}</h1>
+      <p className="mt-5 max-w-xl leading-7 text-slate-200">
+        每位考生的场次可能不同。请核对
+        <a className="text-rose-200 underline" href={official.ticket}>准考证</a>
+        上的日期和开考时间，再设置个人倒计时。考试安排以
+        <a className="text-rose-200 underline" href={official.site}>官方通知</a>
+        为准。
+      </p>
       <CountDown />
-    </div>
+    </main>
   );
-};
-
-export default page;
+}

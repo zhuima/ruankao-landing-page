@@ -14,7 +14,6 @@ import Link from "next/link";
 import { allGuides } from "contentlayer/generated";
 import { compareDesc } from "date-fns";
 import { CgSearch } from "react-icons/cg";
-import { formatDate } from "@/lib/utils";
 import { DocsPageHeader } from "@/components/page-header";
 import { debounce } from "@/lib/functions";
 
@@ -61,8 +60,8 @@ export default function GuidesSearch() {
   return (
     <div className="py-6 lg:py-10">
       <DocsPageHeader
-        heading="资源 && 工具"
-        text="软考备考试工具推荐、备考计划、备考案例."
+        heading="软考备考指南与刷题工具"
+        text="按关键词查找复习计划、论文写作、案例分析和历年考点。旧文涉及的政策与费用请以当年考区通知为准。"
       />
 
       <div className="relative group mx-auto text-slate-400 dark:text-gray-300 bg-white dark:bg-darkSecondary rounded-md">
@@ -70,9 +69,10 @@ export default function GuidesSearch() {
         <input
           ref={searchRef}
           className="mt-10 mb-10 px-12  py-3 w-full  outline-none transition duration-200 bg-transparent font-medium font-inter lg:flex items-center text-sm leading-6 text-slate-400 rounded-md ring-1 ring-slate-900/10 shadow-sm hover:ring-slate-400  dark:highlight-white/5 dark:hover:bg-darkSecondary/90 mx-auto flex relative  group focus:ring-slate-400"
-          type="text"
+          type="search"
+          aria-label="搜索备考指南"
           onChange={(e) => handleSearch(e.target.value)}
-          placeholder="Press (CTRL + /) to search... "
+          placeholder="搜索标题或正文（Ctrl + /）"
         />
       </div>
       {filteredGuides.length != 0 ? (
@@ -97,13 +97,13 @@ export default function GuidesSearch() {
                   )}
                 </div>
                 {guide.date && (
-                  <p className="text-sm text-muted-foreground">
-                    {formatDate(guide.date)}
-                  </p>
+                  <time className="text-sm text-muted-foreground" dateTime={guide.date.slice(0, 10)}>
+                    {guide.date.slice(0, 10)}
+                  </time>
                 )}
               </div>
               <Link href={guide.slug} className="absolute inset-0">
-                <span className="sr-only">View</span>
+                <span className="sr-only">阅读{guide.title}</span>
               </Link>
             </article>
           ))}

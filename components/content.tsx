@@ -6,16 +6,16 @@ import Image from "next/image";
 const Content = () => {
   useAos();
   return (
-    <section className="md:mt-40 text-gray-600 body-font">
-      <div className="container px-5 lg:py-24 mx-auto">
+    <section className="pt-8 text-gray-600 body-font">
+      <div className="xl:container px-6 md:px-12 lg:px-6 lg:py-12 mx-auto">
         <div className="flex flex-wrap w-full mb-5 flex-col items-center text-center">
-          <h1
+          <h2
             data-aos="fade-down"
             data-aos-duration="1000"
             className="sm:text-3xl text-2xl font-medium title-font mb-2 text-gray-900"
           >
             软考通关六大法宝
-          </h1>
+          </h2>
           <p
             data-aos="fade-down"
             data-aos-duration="1000"
@@ -43,7 +43,7 @@ const Content = () => {
                     priority={true}
                   />
                 </span>
-                <h1 className="pb-4 text-2xl font-semibold">每日打卡</h1>
+                <h3 className="pb-4 text-2xl font-semibold">每日打卡</h3>
                 <div className="my-5">
                   <div className="flex items-center pb-4 dark:border-gray-700 cursor-pointer w-full space-x-3">
                     <div>
@@ -178,7 +178,7 @@ const Content = () => {
                     priority={true}
                   />
                 </span>
-                <h1 className="pb-4 text-2xl font-semibold">每周一文</h1>
+                <h3 className="pb-4 text-2xl font-semibold">每周一文</h3>
                 <div className="my-5">
                   <div className="flex items-center pb-4 dark:border-gray-700 cursor-pointer w-full">
                     <div>
@@ -313,7 +313,7 @@ const Content = () => {
                     priority={true}
                   />
                 </span>
-                <h1 className="pb-4 text-2xl font-semibold">随堂考试</h1>
+                <h3 className="pb-4 text-2xl font-semibold">随堂考试</h3>
                 <div className="my-5">
                   <div className="flex items-center pb-4 dark:border-gray-700 cursor-pointer w-full">
                     <div>
@@ -363,7 +363,7 @@ const Content = () => {
 
                 <Link
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
-                  href="#"
+                  href="/guides/tools-recommendation"
                 >
                   <p>详情</p>
                   <div>
@@ -405,9 +405,9 @@ const Content = () => {
                     priority={true}
                   />
                 </span>
-                <h1 className="pb-4 text-2xl font-semibold">
+                <h3 className="pb-4 text-2xl font-semibold">
                   反复抄教材上提炼的重点
-                </h1>
+                </h3>
                 <div className="my-5">
                   <div className="flex items-center pb-4 dark:border-gray-700 cursor-pointer w-full">
                     <div>
@@ -520,7 +520,7 @@ const Content = () => {
                     priority={true}
                   />
                 </span>
-                <h1 className="pb-4 text-2xl font-semibold">反复做真题</h1>
+                <h3 className="pb-4 text-2xl font-semibold">反复做真题</h3>
                 <div className="my-5">
                   <div className="flex items-center pb-4 dark:border-gray-700 cursor-pointer w-full">
                     <div>
@@ -591,7 +591,7 @@ const Content = () => {
                 </div>
                 <Link
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
-                  href="#"
+                  href="/guides/Exam-Preparation-Guide"
                 >
                   <p>详情</p>
                   <div>
@@ -633,7 +633,7 @@ const Content = () => {
                     priority={true}
                   />
                 </span>
-                <h1 className="pb-4 text-2xl font-semibold">提前结课</h1>
+                <h3 className="pb-4 text-2xl font-semibold">提前结课</h3>
                 <div className="my-5">
                   <div className="flex items-center pb-4 dark:border-gray-700 cursor-pointer w-full">
                     <div>
@@ -704,7 +704,7 @@ const Content = () => {
                 </div>
                 <Link
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
-                  href="#"
+                  href="/countdown"
                 >
                   <p>详情</p>
                   <div>

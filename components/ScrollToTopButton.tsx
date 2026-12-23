@@ -25,6 +25,7 @@ const ScrollToTop = () => {
     <>
       {showTopBtn && (
         <button
+          aria-label="返回顶部"
           onClick={goToTop}
           className="fixed bottom-[10%] sm:bottom-[7%] right-0 m-5 sm:m-0 z-50"
         >

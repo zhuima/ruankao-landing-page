@@ -12,7 +12,8 @@ import { DashboardTableOfContents } from "@/components/toc";
 import "../../../mdx.css";
 import { Metadata } from "next";
 
-import { absoluteUrl, cn } from "@/lib/utils";
+import { pageMetadata, PageSchema } from "@/lib/seo";
+import { official } from "@/lib/site";
 
 interface GuidePageProps {
   params: {
@@ -22,11 +23,7 @@ interface GuidePageProps {
 
 async function getGuideFromParams(params: any) {
   const slug = params?.slug?.join("/");
-  const guide = allGuides.find((guide) => guide.slugAsParams === slug);
-
-  if (!guide) {
-    null;
-  }
+  const guide = allGuides.find((guide) => guide.published && guide.slugAsParams === slug);
 
   return guide;
 }
@@ -40,43 +37,14 @@ export async function generateMetadata({
     return {};
   }
 
-  const url = process.env.NEXT_PUBLIC_APP_URL;
-
-  const ogUrl = new URL(`${url}/api/og`);
-  ogUrl.searchParams.set("heading", guide.title);
-  ogUrl.searchParams.set("type", "Guide");
-  ogUrl.searchParams.set("mode", "dark");
-
-  return {
-    title: `${guide.title} | 软考备考工具 | 软考刷题工具 | 软考刷题小程序 | 软考刷题APP | 软考真题 | 软考知识库 | 软考通关宝典`,
-    description: guide.description,
-    openGraph: {
-      title: guide.title,
-      description: guide.description,
-      type: "article",
-      url: absoluteUrl(guide.slug),
-      images: [
-        {
-          url: ogUrl.toString(),
-          width: 1200,
-          height: 630,
-          alt: guide.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: guide.title,
-      description: guide.description,
-      images: [ogUrl.toString()],
-    },
-  };
+  return pageMetadata(guide.slug, guide.title + " · 备考指南",
+    guide.title + "。" + (guide.description || "软考备考经验与方法。"), true);
 }
 
 export async function generateStaticParams(): Promise<
   GuidePageProps["params"][]
 > {
-  return allGuides.map((guide) => ({
+  return allGuides.filter((item) => item.published).map((guide) => ({
     slug: guide.slugAsParams.split("/"),
   }));
 }
@@ -95,9 +63,21 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const toc = await getTableOfContents(guide.body.raw);
 
   return (
-    <main className="relative py-6 lg:grid lg:grid-cols-[1fr_300px] lg:gap-10 lg:py-10 xl:gap-20">
-      <div>
-        <DocsPageHeader heading={guide.title} text={guide.description} />
+    <main className="relative min-w-0 break-words py-6 lg:grid lg:grid-cols-[1fr_300px] lg:gap-10 lg:py-10 xl:gap-20">
+      <PageSchema
+        path={guide.slug}
+        title={guide.title}
+        description={guide.description || guide.title}
+        parent={{ slug: "/guides", title: "备考指南" }}
+        date={guide.date}
+      />
+      <div className="min-w-0">
+        <DocsPageHeader heading={guide.title} text={guide.description} time={guide.date.slice(0, 10)} />
+        <p className="mb-5 text-sm leading-6 text-slate-600">
+          本文保留发布时的资料。报考要求、时间和费用请核对
+          <a className="text-indigo-700 underline" href={official.site}>中国计算机技术职业资格网</a>
+          和本考区当期公告。
+        </p>
         <Mdx code={guide.body.code} />
         <hr className="my-4" />
         <div className="flex justify-center py-6 lg:py-10">

@@ -19,7 +19,7 @@ import { DocsPageHeader } from "@/components/page-header";
 import { debounce } from "@/lib/functions";
 
 export default function VideoSearch() {
-  const videos = allVideos.sort((a, b) => {
+  const videos = [...allVideos].sort((a, b) => {
     return compareDesc(new Date(a.date), new Date(b.date));
   });
 
@@ -61,8 +61,8 @@ export default function VideoSearch() {
   return (
     <div className="container py-12">
       <DocsPageHeader
-        heading="推荐视频"
-        text="网络海量计算机软考备考资源，助你一次通关，包含免费优秀视频资源和文档. "
+        heading="软考视频教程"
+        text="按科目、讲师或关键词查找历年课程，选课前请核对课程年份与现行大纲。"
       />
       <div className="relative group mx-auto text-slate-400 dark:text-gray-300 bg-white dark:bg-darkSecondary rounded-md">
         <CgSearch className="ml-3 w-5 h-5 absolute top-[50%] -translate-y-1/2 z-10" />
@@ -70,8 +70,9 @@ export default function VideoSearch() {
           ref={searchRef}
           className="mt-10 mb-10 px-12  py-3 w-full  outline-none transition duration-200 bg-transparent font-medium font-inter lg:flex items-center text-sm leading-6 text-slate-400 rounded-md ring-1 ring-slate-900/10 shadow-sm hover:ring-slate-400  dark:highlight-white/5 dark:hover:bg-darkSecondary/90 mx-auto flex relative  group focus:ring-slate-400"
           type="search"
+          aria-label="搜索视频教程"
           onChange={(e) => handleSearch(e.target.value)}
-          placeholder="Press (CTRL + /) to search... "
+          placeholder="搜索课程、讲师或科目（Ctrl + /）"
         />
       </div>
       {filteredVideos.length != 0 ? (

@@ -5,16 +5,16 @@ import { useAos } from "../hooks/useAos";
 const Contact = () => {
   useAos();
   return (
-    <section className="text-gray-600 body-font relative">
-      <div className="container px-5 py-24 mx-auto">
+    <section id="contact" className="text-gray-600 body-font relative">
+      <div className="xl:container px-6 md:px-12 lg:px-6 py-24 mx-auto">
         <div className="flex flex-col text-center w-full mb-12">
-          <h1
+          <h2
             data-aos="fade-down"
             data-aos-duration="1000"
             className="sm:text-3xl text-2xl font-medium title-font mb-4 text-gray-900"
           >
             联系我们
-          </h1>
+          </h2>
           <p
             data-aos="fade-down"
             data-aos-duration="1000"

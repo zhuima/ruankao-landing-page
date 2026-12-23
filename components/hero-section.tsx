@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { official } from "@/lib/site";
 import Typed from "typed.js";
 import { useAos } from "../hooks/useAos";
 const HeroSection = () => {
@@ -25,152 +25,42 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <div className="bg-white relative pt-20 pb-20 lg:pt-40 dark:bg-gray-900">
-      <div className="relative xl:container m-auto px-6 md:px-12 lg:px-6">
-        <h1 className="sm:mx-auto sm:w-10/12 md:w-2/3 font-black text-blue-900 text-4xl text-center sm:text-5xl md:text-6xl lg:w-auto lg:text-left xl:text-7xl dark:text-white">
-          专业人士带你 <br className="block" />
-          <span
-            className="relative text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300"
-            ref={el}
-          ></span>
+    <section className="xl:container mx-auto grid items-center gap-8 px-6 pb-6 pt-12 md:px-12 lg:grid-cols-[1.25fr_1fr] lg:px-6 lg:pt-16">
+      <div>
+        <h1 className="text-[clamp(1.2rem,6.35vw,2rem)] font-extrabold tracking-tight text-blue-900 sm:text-4xl xl:text-5xl">
+          2027 年上半年<span className="whitespace-nowrap">软考备考指南</span>
         </h1>
-        <div className="lg:flex">
-          <div className="relative mt-8 md:mt-16 space-y-8 sm:w-10/12 md:w-2/3 lg:ml-0 sm:mx-auto text-center lg:text-left lg:mr-auto lg:w-7/12">
-            <p className="sm:text-lg text-gray-700 dark:text-gray-300 lg:w-11/12">
-              独创的 6
-              步学习法，历经数年围绕教程大纲精心打磨制作的教程，一对一辅导论文.
-            </p>
-            <span className="block font-semibold text-gray-500 dark:text-gray-400">
-              我们坚信: 授人以鱼，不如授人以渔.
-            </span>
-            <div className="grid grid-cols-3 space-x-4 md:space-x-6 md:flex md:justify-center lg:justify-start">
-              <Link
-                aria-label="add to slack"
-                href="#"
-                className="p-4 border border-gray-200 dark:bg-gray-800 dark:border-gray-700 rounded-full duration-300 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-600/20 dark:hover:border-cyan-300/30"
-              >
-                <div className="flex justify-center space-x-4">
-                  <Image
-                    className="w-6 h-6"
-                    src="https://tailus.io/sources/blocks/tech-startup/preview/images/slack.png"
-                    alt="slack logo"
-                    width="128"
-                    height="128"
-                    priority={true}
-                  />
-                  <span className="hidden font-medium md:block dark:text-white">
-                    Bilibili
-                  </span>
-                </div>
-              </Link>
-              <Link
-                aria-label="add to chat"
-                href="#"
-                className="p-4 border border-gray-200 dark:bg-gray-800  dark:border-gray-700 rounded-full duration-300 hover:border-green-400 hover:shadow-lg hover:shadow-lime-600/20 dark:hover:border-green-300/30"
-              >
-                <div className="flex justify-center space-x-4">
-                  <Image
-                    className="w-6 h-6"
-                    src="https://tailus.io/sources/blocks/tech-startup/preview/images/chat.png"
-                    alt="chat logo"
-                    width="128"
-                    height="128"
-                    priority={true}
-                  />
-                  <span className="hidden font-medium md:block dark:text-white">
-                    微信群
-                  </span>
-                </div>
-              </Link>
-              <Link
-                aria-label="add to zoom"
-                href="#"
-                className="p-4 border border-gray-200 dark:bg-gray-800  dark:border-gray-700 rounded-full duration-300 hover:border-blue-400 hover:shadow-lg hover:shadow-blue-600/20 dark:hover:border-blue-300/30"
-              >
-                <div className="flex justify-center space-x-4">
-                  <Image
-                    className="w-6 h-6"
-                    src="https://tailus.io/sources/blocks/tech-startup/preview/images/zoom.png"
-                    alt="chat logo"
-                    width="128"
-                    height="128"
-                    priority={true}
-                  />
-                  <span className="hidden font-medium md:block dark:text-white">
-                    腾讯会议
-                  </span>
-                </div>
-              </Link>
-            </div>
-
-            {/* <div className="dark:text-gray-300">
-              🔥🌟
-              <span>Other integrations :</span>
-              <a
-                href="#"
-                className="font-semibold text-gray-700 dark:text-gray-200"
-              >
-                Discord,
-              </a>
-              <a
-                href="#"
-                className="font-semibold text-gray-700 dark:text-gray-200"
-              >
-                Telegram
-              </a>
-            </div> */}
-
-            {/* <div className="pt-12 flex gap-6 lg:gap-12 justify-between grayscale lg:w-2/3">
-              <Image
-                src="https://tailus.io/sources/blocks/tech-startup/preview/images/clients/airbnb.svg"
-                className="h-8 sm:h-10 w-auto lg:h-12"
-                alt=""
-                width="128"
-                height="128"
-              />
-              <Image
-                src="https://tailus.io/sources/blocks/tech-startup/preview/images/clients/ge.svg"
-                className="h-8 sm:h-10 w-auto lg:h-12"
-                alt=""
-                width="128"
-                height="128"
-              />
-              <Image
-                src="https://tailus.io/sources/blocks/tech-startup/preview/images/clients/coty.svg"
-                className="h-8 sm:h-10 w-auto lg:h-12"
-                alt=""
-                width="128"
-                height="128"
-              />
-              <Image
-                src="https://tailus.io/sources/blocks/tech-startup/preview/images/clients/microsoft.svg"
-                className="h-8 sm:h-10 w-auto lg:h-12"
-                alt=""
-                width="128"
-                height="128"
-              />
-            </div> */}
-          </div>
-          <div className="mt-2 md:mt-0 -right-10 lg:w-7/12">
-            <div className="relative w-full ">
-              <div
-                aria-hidden="true"
-                className="absolute scale-75 md:scale-110 inset-0 m-auto w-full h-full md:w-96 md:h-96 rounded-full rotate-45 bg-gradient-to-r from-sky-500 to-cyan-300 blur-3xl"
-              ></div>
-              <Image
-                src="https://tailus.io/sources/blocks/tech-startup/preview/images/globalization-cuate.svg"
-                className="relative w-full"
-                alt="wath illustration"
-                width={320}
-                height={480}
-                style={{ height: "480px", width: "100%" }}
-                priority={true}
-              />
-            </div>
-          </div>
-        </div>
+        <p className="mt-5 max-w-xl leading-7 text-slate-700">
+          软考通关宝典整理初级、中级和高级资格介绍、历年试题分析、论文练习和视频课程。先选科目，再按大纲和考试时间安排复习。
+        </p>
+        <p className="mt-3 text-lg font-semibold text-indigo-700" aria-hidden="true">
+          祝你<span ref={el} />
+        </p>
+        <nav className="mt-6 flex flex-wrap gap-3 text-sm font-medium" aria-label="备考导航">
+          <Link className="rounded-lg bg-indigo-600 px-4 py-3 text-white hover:bg-indigo-700" href="/docs">浏览知识库</Link>
+          <Link className="rounded-lg border border-slate-300 px-4 py-3 hover:border-indigo-500" href="/guides">备考资料</Link>
+          <Link className="rounded-lg border border-slate-300 px-4 py-3 hover:border-indigo-500" href="/videos">视频教程</Link>
+        </nav>
       </div>
-    </div>
+      <section className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5 sm:p-7">
+        <h2 className="text-xl font-bold text-indigo-950">软考官方入口</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-700">
+          本站为独立备考资料站。报名与考试安排请以
+          <a className="text-indigo-700 underline underline-offset-2" href={official.site}>中国计算机技术职业资格网</a>
+          和所在考区公告为准。
+        </p>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          {[
+            ["网上报名", official.registration], ["准考证打印", official.ticket],
+            ["成绩查询", official.results], ["证书查询", official.certificate],
+          ].map(([label, href]) => (
+            <a key={href} href={href} className="flex items-center justify-between rounded-lg border border-indigo-100 bg-white px-3 py-3 text-sm font-medium text-indigo-800 hover:border-indigo-400 sm:text-base">
+              {label}<span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </section>
   );
 };
 
