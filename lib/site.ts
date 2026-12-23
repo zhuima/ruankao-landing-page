@@ -1,6 +1,6 @@
 export const site = "https://ruankao.eu.org";
 export const siteName = "软考通关宝典";
-export const homeTitle = "2027 年上半年软考备考指南与报名入口";
+export const homeTitle = "2027 年上半年软考报名入口、科目选择与备考指南";
 export const homeDescription = "准备参加 2027 年上半年软考？查看初级、中级、高级资格介绍，对照网络工程师、信息系统项目管理师等科目的备考指南、历年试题和视频教程。通过官方入口核对报名通知、打印准考证、查询成绩和证书，并按个人考试时间设置倒计时。";
 
 export const official = {
@@ -10,6 +10,25 @@ export const official = {
   results: "https://bm.ruankao.org.cn/index.php/query/score",
   certificate: "https://bm.ruankao.org.cn/index.php/query/certificate",
 };
+
+export const subjects = [
+  {
+    level: "中级", name: "网络工程师", href: "/docs/mid-level/wlgcs",
+    practice: "拿一张网络拓扑图，标明每个子网的地址范围、默认网关和路由。遇到两台主机不通，先判断是否跨网段，再逐跳检查路径。",
+  },
+  {
+    level: "中级", name: "系统集成项目管理工程师", href: "/docs/mid-level/xxxtxmgls",
+    practice: "用一次客户临时增加需求的场景练习变更管理。列出受影响的交付物，估算工期和成本，再写清审批与跟踪步骤。",
+  },
+  {
+    level: "高级", name: "信息系统项目管理师", href: "/docs/high-level/xxxtxmgls",
+    practice: "从自己参与的项目中选一项具体风险。用项目背景、判断依据、应对措施和实际结果写一段论文素材，再检查它是否回应题目。",
+  },
+  {
+    level: "高级", name: "网络规划设计师", href: "/docs/high-level/wlghsjs",
+    practice: "以两栋办公楼互联为例，先写清带宽、故障恢复时间和预算要求。画出两种可行拓扑，再说明单条链路故障时流量如何切换。",
+  },
+];
 
 export const questions = [
   {

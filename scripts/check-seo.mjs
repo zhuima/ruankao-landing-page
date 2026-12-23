@@ -60,6 +60,11 @@ async function worker() {
       assert(llms.includes(origin + path + ")"), path);
     }
     if (!["/", "/guides", "/videos", "/countdown"].includes(path)) assert(feed.includes(origin + path), path);
+    for (const [, href] of markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const link = new URL(href, origin + path);
+      if (link.origin !== origin || !/^\/(docs|guides|videos)(\/|$)/.test(link.pathname)) continue;
+      assert(paths.includes(link.pathname), path + " links to an unknown resource " + link.pathname);
+    }
     const ads = (markup.match(/<a\b[^>]+>/g) || []).filter(tag => tag.includes('href="' + ad + '"'));
     assert.equal(ads.length, path === "/" ? 3 : 2, path);
     assert(ads.every(tag => tag.includes("sponsored nofollow")), path);

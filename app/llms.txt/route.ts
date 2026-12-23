@@ -20,6 +20,8 @@ export function GET() {
     ...questions.flatMap(q => q.links.filter(([, href]) => href.startsWith("https:") && href !== official.site)
       .map(([label, href]) => "- [" + label + "](" + href + ")")),
     "",
+    "- [历年科目介绍与练习示例](" + site + "/#subjects)",
+    "",
     "## 考生常见问题",
     "",
     ...questions.map(q => "- [" + q.question + "](" + site + "/#" + q.id + ")"),

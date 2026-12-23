@@ -9,7 +9,7 @@
  * Copyright (c) 2023 by ${git_name_email}, All Rights Reserved.
  */
 import Link from "next/link";
-import { Doc } from "contentlayer/generated";
+import { allDocs, type Doc } from "contentlayer/generated";
 
 import { docsConfig } from "../config/docs";
 import { Icons } from "./icons";
@@ -50,10 +50,13 @@ export function DocsPager({ doc }: DocsPagerProps) {
 }
 
 export function getPagerForDoc(doc: Doc) {
-  const flattenedLinks = [null, ...flatten(docsConfig.sidebarNav), null];
+  const published = new Set(allDocs.filter(item => item.published).map(item => item.slug));
+  const links = flatten(docsConfig.sidebarNav).filter(link => !link.disabled && published.has(link.href));
+  const flattenedLinks = [null, ...links, null];
   const activeIndex = flattenedLinks.findIndex(
     (link) => doc.slug === link?.href
   );
+  if (activeIndex === -1) return null;
   const prev = activeIndex !== 0 ? flattenedLinks[activeIndex - 1] : null;
   const next =
     activeIndex !== flattenedLinks.length - 1

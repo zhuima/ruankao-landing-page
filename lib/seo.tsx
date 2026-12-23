@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, siteName } from "./site";
+import { homeDescription, site, siteName } from "./site";
 
 const image = site + "/study-guide.jpg";
 const siteId = site + "/#website";
@@ -35,7 +35,12 @@ export function Schema({ graph }: { graph: object[] }) {
 export function siteSchema() {
   return {
     "@type": "WebSite", "@id": siteId, url: site + "/", name: siteName,
-    inLanguage: "zh-CN", publisher: { "@type": "Person", name: "追马", url: "https://github.com/zhuima" },
+    inLanguage: "zh-CN", description: homeDescription,
+    publisher: {
+      "@type": ["Project", "Organization"], "@id": site + "/#project",
+      name: siteName, url: site + "/", description: "由追马维护的独立软考备考资料项目。",
+      member: { "@type": "Person", name: "追马", alternateName: "zhuima", url: "https://github.com/zhuima" },
+    },
   };
 }
 

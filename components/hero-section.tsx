@@ -31,7 +31,7 @@ const HeroSection = () => {
           2027 年上半年<span className="whitespace-nowrap">软考备考指南</span>
         </h1>
         <p className="mt-5 max-w-xl leading-7 text-slate-700">
-          软考通关宝典整理初级、中级和高级资格介绍、历年试题分析、论文练习和视频课程。先选科目，再按大纲和考试时间安排复习。
+          软考（Ruankao）全称为计算机技术与软件专业技术资格（水平）考试。这里按初级、中级和高级整理了历年试题分析、论文练习和视频课程。
         </p>
         <p className="mt-3 text-lg font-semibold text-indigo-700" aria-hidden="true">
           祝你<span ref={el} />

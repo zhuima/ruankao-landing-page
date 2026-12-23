@@ -37,10 +37,10 @@ const Content = () => {
                   <Image
                     className="bg-gray-200 p-2 mb-5 rounded-full"
                     src="https://i.ibb.co/27R6nk5/home-1.png"
-                    alt="home-1"
+                    alt=""
                     width={50}
                     height={50}
-                    priority={true}
+                    loading="lazy"
                   />
                 </span>
                 <h3 className="pb-4 text-2xl font-semibold">每日打卡</h3>
@@ -138,7 +138,7 @@ const Content = () => {
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
                   href="/guides/daily-clock-in"
                 >
-                  <p>详情</p>
+                  <p>查看每日打卡方法</p>
                   <div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -172,10 +172,10 @@ const Content = () => {
                   <Image
                     className="bg-gray-200 p-2 mb-5 rounded-full"
                     src="https://i.ibb.co/bdGyLYk/pricetags-1.png"
-                    alt="pricetags-1"
+                    alt=""
                     width={50}
                     height={50}
-                    priority={true}
+                    loading="lazy"
                   />
                 </span>
                 <h3 className="pb-4 text-2xl font-semibold">每周一文</h3>
@@ -273,7 +273,7 @@ const Content = () => {
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
                   href="/guides/about-treatises"
                 >
-                  <p>详情</p>
+                  <p>查看论文练习方法</p>
                   <div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -307,10 +307,10 @@ const Content = () => {
                   <Image
                     className="bg-gray-200 p-2 mb-5 rounded-full"
                     src="https://i.ibb.co/GT4KHvJ/card-1.png"
-                    alt="home-1"
+                    alt=""
                     width={50}
                     height={50}
-                    priority={true}
+                    loading="lazy"
                   />
                 </span>
                 <h3 className="pb-4 text-2xl font-semibold">随堂考试</h3>
@@ -365,7 +365,7 @@ const Content = () => {
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
                   href="/guides/tools-recommendation"
                 >
-                  <p>详情</p>
+                  <p>查看备考工具</p>
                   <div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -399,10 +399,10 @@ const Content = () => {
                   <Image
                     className="bg-gray-200 p-2 mb-5 rounded-full"
                     src="https://i.ibb.co/rG4r6NJ/notifications-1.png"
-                    alt="home-1"
+                    alt=""
                     width={50}
                     height={50}
-                    priority={true}
+                    loading="lazy"
                   />
                 </span>
                 <h3 className="pb-4 text-2xl font-semibold">
@@ -480,7 +480,7 @@ const Content = () => {
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
                   href="/guides/repeatedly-practicing-copying-highlights"
                 >
-                  <p>详情</p>
+                  <p>查看教材复习方法</p>
                   <div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -514,10 +514,10 @@ const Content = () => {
                   <Image
                     className="bg-gray-200 p-2 mb-5 rounded-full"
                     src="https://i.ibb.co/HFC1hqn/people-1.png"
-                    alt="home-1"
+                    alt=""
                     width={50}
                     height={50}
-                    priority={true}
+                    loading="lazy"
                   />
                 </span>
                 <h3 className="pb-4 text-2xl font-semibold">反复做真题</h3>
@@ -593,7 +593,7 @@ const Content = () => {
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
                   href="/guides/Exam-Preparation-Guide"
                 >
-                  <p>详情</p>
+                  <p>阅读备考指南</p>
                   <div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -627,10 +627,10 @@ const Content = () => {
                   <Image
                     className="bg-gray-200 p-2 mb-5 rounded-full"
                     src="https://i.ibb.co/QX80fYm/lock-closed-1.png"
-                    alt="home-1"
+                    alt=""
                     width={50}
                     height={50}
-                    priority={true}
+                    loading="lazy"
                   />
                 </span>
                 <h3 className="pb-4 text-2xl font-semibold">提前结课</h3>
@@ -706,7 +706,7 @@ const Content = () => {
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
                   href="/countdown"
                 >
-                  <p>详情</p>
+                  <p>设置个人倒计时</p>
                   <div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

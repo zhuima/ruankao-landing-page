@@ -11,6 +11,6 @@ export default function sitemap() {
   // The MDX dates describe publication, not the last meaningful change.
   return Array.from(new Set(paths), path => ({
     url: site + path,
-    ...(["/", "/countdown"].includes(path) && { lastModified: "2026-12-23" }),
+    ...(["/", "/countdown", "/docs/low-level", "/docs/mid-level"].includes(path) && { lastModified: "2026-12-23" }),
   }));
 }

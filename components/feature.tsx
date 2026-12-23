@@ -56,7 +56,7 @@ const Feature = () => {
                 className="mt-3 text-indigo-500 inline-flex items-center"
                 href="/guides/daily-clock-in"
               >
-                详情
+                查看打卡练习
                 <svg
                   fill="none"
                   stroke="currentColor"
@@ -102,7 +102,7 @@ const Feature = () => {
                 className="mt-3 text-indigo-500 inline-flex items-center"
                 href="#contact"
               >
-                详情
+                联系维护者
                 <svg
                   fill="none"
                   stroke="currentColor"
@@ -148,7 +148,7 @@ const Feature = () => {
                 className="mt-3 text-indigo-500 inline-flex items-center"
                 href="/guides/about-treatises"
               >
-                详情
+                阅读论文指南
                 <svg
                   fill="none"
                   stroke="currentColor"

@@ -14,7 +14,7 @@ const Heading = () => {
         className="w-full h-full"
         width={480}
         height={480}
-        priority={true}
+        loading="lazy"
       />
       <p className="font-['Red Hat Text'] font-semi-bold text-[#8385A9] text-sm text-center">
         欢迎关注二维码
@@ -58,7 +58,7 @@ const Footer = () => {
           <span className="ml-3 text-xl">软考通关宝典</span>
         </Link>
         <p className="text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l-2 sm:border-gray-200 sm:py-2 sm:mt-0 mt-4">
-          © 2023 软考通关宝典 —
+          © 2023 软考通关宝典 · 维护者追马
           <Link
             href="https://github.com/zhuima"
             className="text-gray-600 ml-1"
