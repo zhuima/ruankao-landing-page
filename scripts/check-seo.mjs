@@ -48,6 +48,14 @@ async function worker() {
       .flatMap(([, body]) => JSON.parse(body)["@graph"]);
     assert(graph.some(entity => entity["@type"] === "WebSite"), path);
     assert(graph.some(entity => entity.url === origin + path), path);
+    if (path === "/countdown") {
+      assert(markup.includes('role="timer"'), "Countdown must be present in the first response");
+      for (const unit of ["天", "小时", "分钟", "秒"]) {
+        assert(markup.includes('data-unit="' + unit + '"'), "Missing countdown field " + unit);
+      }
+      assert(markup.includes('id="exam-settings" hidden'), "Time settings must be optional");
+      assert(!markup.includes('id="exam-time"'), "Do not require input to start the clock");
+    }
     if (path === "/") {
       const qa = graph.find(entity => entity["@type"] === "FAQPage");
       assert(qa && qa.mainEntity.length >= 4);

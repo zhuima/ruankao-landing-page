@@ -1,115 +1,102 @@
-.my-backgroud {
-  background: linear-gradient(#1d1e28 0%, #261c2d 97%, #261a2d 100%);
-  z-index: -20;
+.exam-countdown {
+  display: grid;
+  place-items: center;
+  min-height: 65vh;
+  min-height: max(65svh, calc(100svh - 340px));
+  padding: clamp(2.75rem, 7vh, 6rem) 1rem;
+  color: #fff;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 20%, #282a44, #191a29 77%);
 }
 
-/* button {
-  padding: 5px;
-} */
+@media (min-width: 1620px) {
+  .exam-countdown { min-height: calc(100svh - 224px); }
+}
 
-h1.side-animated-heading {
-  color: #333;
-  font-family: tahoma;
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1.5;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
+.exam-countdown h1 {
+  font-size: clamp(1.3rem, 5.85vw, 3.125rem);
+  line-height: 1.25;
+}
+
+.exam-target {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: 1.25rem;
+  font-size: clamp(.85rem, 2vw, 1.0625rem);
+  color: #ffb6c8;
+}
+
+.exam-target time {
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+}
+
+@media (max-width: 540px) {
+  .exam-target time { width: 100%; }
+}
+
+.exam-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.5rem, 2.5vw, 2rem);
+  max-width: 53rem;
+  margin: clamp(2rem, 5vh, 3.5rem) auto;
+}
+
+.exam-digit {
   position: relative;
-  width: 610px;
+  display: grid;
+  place-items: center;
+  height: clamp(4.875rem, 19.5vw, 10.75rem);
+  border-radius: clamp(.6rem, 1.5vw, 1.15rem);
+  background: linear-gradient(#393c59 0%, #353851 49.8%, #30324b 50%, #30324b 100%);
+  box-shadow: inset 0 1px 0 #ffffff17, 0 6px 0 #121323, 0 16px 30px #08091540;
+  color: #ff809f;
+  font: 750 clamp(1.6rem, 8.3vw, 5.25rem)/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
 }
 
-h1.side-animated-heading span {
-  font-size: 2rem;
-  margin-left: 2px;
-}
-
-.nav-side-message-box {
-  color: #fc46aa;
-  display: block;
-  font-weight: 900;
-  overflow: hidden;
+.exam-digit::after {
+  content: "";
   position: absolute;
-  padding-left: 0.5rem;
-  top: 0.2rem;
-  left: 130px;
-  animation: openclose 5s ease-in-out infinite;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0 50%, #1c1d2e 3.5%, transparent 4%),
+    radial-gradient(circle at 100% 50%, #1c1d2e 3.5%, transparent 4%),
+    linear-gradient(transparent calc(50% - 1px), #14152655 calc(50% - 1px) 50%, transparent 50%);
 }
-@keyframes openclose {
-  0% {
-    top: 0.2rem;
-    width: 0;
-  }
 
-  5% {
-    width: 0;
-  }
+.exam-unit {
+  margin-top: clamp(1.125rem, 2.5vw, 1.75rem);
+  color: #d3d5eb;
+  font-size: clamp(.875rem, 2.25vw, 1.25rem);
+  font-weight: 500;
+}
 
-  15% {
-    width: 150px;
-  }
+.exam-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .65rem 1rem;
+  min-height: 44px;
+  font-size: .9rem;
+  border-radius: .625rem;
+  border: 1px solid #626582;
+  background: #ffffff06;
+}
 
-  30% {
-    top: 0.2rem;
-    width: 152px;
-  }
+.exam-action:hover, .exam-action[aria-expanded="true"] { background: #393c59; }
+.exam-countdown :focus-visible { outline: 2px solid #ffadc1; outline-offset: 4px; }
 
-  33% {
-    top: 0.2rem;
-    width: 0;
-  }
-
-  35% {
-    top: 0.2rem;
-    width: 0;
-  }
-
-  38% {
-    top: -4.5rem;
-  }
-
-  48% {
-    top: -4.5rem;
-    width: 250px;
-  }
-
-  62% {
-    top: -4.5rem;
-    width: 250px;
-  }
-
-  66% {
-    top: -4.5rem;
-    width: 0;
-    text-indent: 0;
-  }
-
-  71% {
-    top: -9rem;
-    width: 0;
-    text-indent: 5px;
-  }
-
-  86% {
-    top: -9rem;
-    width: 450px;
-  }
-
-  95% {
-    top: -9rem;
-    width: 450px;
-  }
-
-  98% {
-    top: -9rem;
-    width: 0;
-    text-indent: 5px;
-  }
-
-  100% {
-    top: 0;
-    width: 0;
-    text-indent: 0;
+@media (prefers-reduced-motion: no-preference) {
+  .exam-digit span { animation: exam-tick 220ms ease-out; }
+  @keyframes exam-tick {
+    from { transform: perspective(350px) rotateX(-24deg) translateY(-4%); }
+    to { transform: none; }
   }
 }

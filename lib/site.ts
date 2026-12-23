@@ -5,6 +5,7 @@ export const homeDescription = "准备参加 2027 年上半年软考？查看初
 
 export const official = {
   site: "https://www.ruankao.org.cn/",
+  plan: "https://www.ruankao.org.cn/exam/plan.html",
   registration: "https://bm.ruankao.org.cn/sign/welcome",
   ticket: "https://bm.ruankao.org.cn/shortCut/searchCard",
   results: "https://bm.ruankao.org.cn/index.php/query/score",
@@ -41,7 +42,7 @@ export const questions = [
     id: "exam-time",
     question: "怎样确认自己的考试日期和场次？",
     answer: "全国考试安排给出考试时间范围。同一资格可能分批考试，个人的考试日期、开考时间、考点和入场要求以准考证及考区最新通知为准。拿到准考证后，可以用北京时间设置个人倒计时。",
-    links: [["准考证打印", official.ticket], ["设置倒计时", "/countdown"]],
+    links: [["准考证打印", official.ticket], ["查看倒计时", "/countdown"]],
   },
   {
     id: "qualifications",

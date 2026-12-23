@@ -706,7 +706,7 @@ const Content = () => {
                   className="hover:text-indigo-500 hover:underline absolute bottom-5 text-sm text-indigo-700 font-bold cursor-pointer flex items-center"
                   href="/countdown"
                 >
-                  <p>设置个人倒计时</p>
+                  <p>查看软考倒计时</p>
                   <div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
